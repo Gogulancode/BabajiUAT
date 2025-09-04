@@ -814,6 +814,75 @@ interface CRMServiceIntegration {
 }
 ```
 
+#### **Warehouse Master Integration**:
+```typescript
+interface CRMWarehouseIntegration {
+  warehouseMapping: {
+    warehouseSelection: 'Map to BS_WarehouseMS';
+    warehouseTypes: 'General, Bonded, SEZ warehouses';
+    locationBased: 'Branch-specific warehouse assignment';
+  };
+  
+  warehouseRequirements: {
+    storageType: 'General/Bonded/SEZ storage needs';
+    locationPreference: 'Warehouse location preferences';
+    customsCompliance: 'Bonded warehouse requirements';
+    sezRequirements: 'SEZ warehouse specifications';
+  };
+  
+  integrationPoints: {
+    leadToWarehouse: 'Storage requirement assessment';
+    quoteToWarehouse: 'Warehouse cost calculations';
+    contractToWarehouse: 'Warehouse assignment for operations';
+  };
+}
+```
+
+### **BS_WarehouseMS (Warehouse Master) Details**:
+
+#### **Purpose**: 
+Central repository for warehouse locations and storage facilities
+
+#### **Database Fields**:
+```typescript
+interface BSWarehouse {
+  lid: number;                // Primary Key (Warehouse ID)
+  sName: string;              // Warehouse Name (Required, Max: 100)
+  Code: string;               // Warehouse Code (Required, Max: 50)
+  sAddress: string;           // Warehouse Address (Required, Max: 200)
+  ContactName: string;        // Contact Person Name (Required, Max: 100)
+  ContactNumber: string;      // Contact Number (Required, Max: 100)
+  EmailId: string;            // Email Address (Required, Max: 100)
+  lType: number;              // Warehouse Type (1-General, 2-Bonded, 3-SEZ)
+  bStatus: boolean;           // Active Status (Default: true)
+  lUser: number;              // Created By User ID (FK to BS_UserMS)
+  dEntry: Date;               // Entry Date (Default: GETDATE())
+  mUser: number;              // Modified By User ID
+  mEntry: Date;               // Modified Date
+  bDel: boolean;              // Deletion Flag (Default: false)
+}
+```
+
+#### **Warehouse Types**:
+1. **General Warehouse** (Type 1) - Standard storage facilities
+2. **Bonded Warehouse** (Type 2) - Customs bonded storage
+3. **SEZ Warehouse** (Type 3) - Special Economic Zone storage
+
+#### **Business Rules**:
+- Warehouse code must be unique
+- Warehouse name must be unique
+- Contact person and number are mandatory
+- Email validation required
+- Address is mandatory
+- Type selection is required
+
+#### **Related Operations**:
+- **insWareHouseMS** - Insert new warehouse
+- **updWareHouseMS** - Update warehouse details
+- **GetWareHouseMS** - Get all warehouses
+- **GetWareHousebyId** - Get warehouse by ID
+- **GetWareHouseByBranch** - Get warehouses by branch and type
+
 ---
 
 ## 🛠️ **CRM Stored Procedures Reference**
